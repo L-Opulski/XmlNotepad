@@ -85,6 +85,7 @@ try {
     if ($result.ErrorText) { throw "MSIX staging failed: $($result.ErrorText)" }
     $staged = $true
     Write-Output "Successfully staged $packageFullName from $ImagePath"
+    if ($env:GITHUB_OUTPUT) { [IO.File]::AppendAllText($env:GITHUB_OUTPUT, "packageFullName=$packageFullName`n") }
 }
 finally {
     try {
